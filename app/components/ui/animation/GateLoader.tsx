@@ -1,16 +1,34 @@
 "use client";
 import { motion } from "framer-motion";
 import Image from "next/image";
+import { useEffect } from "react";
 import doorsOfDurin from "../../../../public/doors-of-durin.png";
 
-export const GateLoader = ({ onComplete, tagline = "Speak, friend, and enter" }: { onComplete: () => void; tagline?: string }) => {
+type GateLoaderProps = {
+    onComplete: () => void;
+    tagline?: string;
+    skipLabel?: string;
+};
+
+export const GateLoader = ({ onComplete, tagline = "Speak, friend, and enter", skipLabel }: GateLoaderProps) => {
+    // Esc pula a abertura
+    useEffect(() => {
+        const onKeyDown = (e: KeyboardEvent) => {
+            if (e.key === "Escape") onComplete();
+        };
+        window.addEventListener("keydown", onKeyDown);
+        return () => window.removeEventListener("keydown", onKeyDown);
+    }, [onComplete]);
+
     return (
         <motion.div
-            className="fixed inset-0 z-100 flex items-center justify-center bg-nordic-void overflow-hidden"
+            data-gate-loader
+            className="fixed inset-0 z-100 flex items-center justify-center bg-nordic-void overflow-hidden cursor-pointer"
             initial={{ opacity: 1 }}
             animate={{ opacity: 0 }}
             transition={{ duration: 0.6, delay: 4, ease: "easeInOut" }}
             onAnimationComplete={onComplete}
+            onClick={onComplete}
         >
             {/* Glow central que surge antes do portão abrir */}
             <motion.div
@@ -64,6 +82,12 @@ export const GateLoader = ({ onComplete, tagline = "Speak, friend, and enter" }:
             >
                 {tagline}
             </motion.p>
+
+            {skipLabel && (
+                <p className="absolute bottom-6 text-[10px] font-mono tracking-widest uppercase text-nordic-parchment/25">
+                    {skipLabel}
+                </p>
+            )}
         </motion.div>
     );
 };

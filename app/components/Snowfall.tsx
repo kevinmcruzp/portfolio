@@ -1,5 +1,5 @@
-import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
+import { useState, useSyncExternalStore } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 
 type SnowProps = {
   id: number;
@@ -42,27 +42,34 @@ const Snowflake = ({ size }: { size: number }) => (
   </svg>
 );
 
-export const SnowFall = () => {
-  const [snow, setSnow] = useState<SnowProps[]>([]);
+const createSnow = (): SnowProps[] =>
+  Array.from({ length: 60 }).map((_, i) => ({
+    id: i,
+    left: `${Math.random() * 100}%`,
+    size: Math.random() * 6 + 3,
+    duration: Math.random() * 18 + 10,
+    delay: Math.random() * 8,
+    opacity: Math.random() * 0.5 + 0.15,
+    blur: Math.random() * 1.5,
+    drift: (Math.random() - 0.5) * 120,
+    rotate: Math.random() * 360,
+    isFlake: Math.random() > 0.6,
+  }));
 
-  useEffect(() => {
-    const p = Array.from({ length: 60 }).map((_, i) => ({
-      id: i,
-      left: `${Math.random() * 100}%`,
-      size: Math.random() * 6 + 3,
-      duration: Math.random() * 18 + 10,
-      delay: Math.random() * 8,
-      opacity: Math.random() * 0.5 + 0.15,
-      blur: Math.random() * 1.5,
-      drift: (Math.random() - 0.5) * 120,
-      rotate: Math.random() * 360,
-      isFlake: Math.random() > 0.6,
-    }));
-    setSnow(p);
-  }, []);
+const noopSubscribe = () => () => {};
+
+export const SnowFall = () => {
+  // Flocos aleatórios só existem no cliente: no servidor (e na hidratação)
+  // nada é renderizado, então o HTML bate e não há setState dentro de efeito.
+  const isClient = useSyncExternalStore(noopSubscribe, () => true, () => false);
+  const [snow] = useState(createSnow);
+  const reduceMotion = useReducedMotion();
+
+  // Neve é decoração pura: some quando o sistema pede menos movimento
+  if (!isClient || reduceMotion) return null;
 
   return (
-    <div className="fixed inset-0 pointer-events-none z-200 overflow-hidden">
+    <div className="fixed inset-0 pointer-events-none z-200 overflow-hidden" aria-hidden>
       {snow.map((p) =>
         p.isFlake ? (
           <motion.div

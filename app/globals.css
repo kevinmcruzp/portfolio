@@ -37,6 +37,21 @@
   animation: runeGlow 4s ease-in-out infinite;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .rune-glow {
+    animation: none;
+  }
+}
+
+/* Portão já visto na sessão (ou movimento reduzido): o script do <head> marca
+   o <html> antes da pintura, então o loader nem aparece e o hero já surge visível. */
+html[data-gate="seen"] [data-gate-loader] {
+  display: none;
+}
+html[data-gate="seen"] [data-gate-content] {
+  opacity: 1;
+}
+
 body {
   margin: 0;
   padding: 0;

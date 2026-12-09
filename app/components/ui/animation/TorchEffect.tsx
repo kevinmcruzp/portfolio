@@ -3,11 +3,11 @@ import { useEffect } from "react";
 import { motion } from "framer-motion";
 
 export const TorchEffect = () => {
-  let mouseX = useMotionValue(0);
-  let mouseY = useMotionValue(0);
+  const mouseX = useMotionValue(0);
+  const mouseY = useMotionValue(0);
 
   useEffect(() => {
-    const handleWindowMouseMove = (e: any) => {
+    const handleWindowMouseMove = (e: MouseEvent) => {
         mouseX.set(e.clientX);
         mouseY.set(e.clientY);
     };

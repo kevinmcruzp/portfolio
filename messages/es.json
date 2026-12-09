@@ -1,6 +1,20 @@
 {
   "loader": {
-    "tagline": "Habla, amigo, y entra"
+    "tagline": "Habla, amigo, y entra",
+    "skip": "Haz clic o presiona Esc para saltar"
+  },
+  "meta": {
+    "title": "Kevin Pizarro — Ingeniero de Software",
+    "description": "Portafolio de Kevin Pizarro, Ingeniero de Software especializado en Frontend y Seguridad. Proyectos, habilidades y experiencia profesional.",
+    "about_title": "Sobre mí — Kevin Pizarro",
+    "about_description": "Trayectoria, formación y stack técnico de Kevin Pizarro, Ingeniero de Software en Londrina, Brasil.",
+    "projects_title": "Proyectos — Kevin Pizarro",
+    "projects_description": "Proyectos web de Kevin Pizarro desarrollados con React, Next.js y TypeScript."
+  },
+  "not_found": {
+    "title": "Camino perdido",
+    "description": "Este sendero no lleva a ninguna parte. La página que buscas no existe o fue movida.",
+    "back": "Volver al inicio"
   },
   "nav": {
     "home": "Inicio",

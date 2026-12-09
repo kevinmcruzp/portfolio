@@ -1,9 +1,16 @@
 import { ImageResponse } from "next/og";
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
+import { routing } from "@/i18n/routing";
 
-export const runtime = "edge";
 export const alt = "Kevin Pizarro — Portfolio";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
+
+// Gera as 3 imagens (pt, es, en) no build em vez de a cada requisição
+export function generateStaticParams() {
+  return routing.locales.map((locale) => ({ locale }));
+}
 
 const roles = {
   pt: "Engenheiro de Software",
@@ -26,10 +33,9 @@ export default async function Image({
   const role = roles[locale as keyof typeof roles] ?? roles.pt;
   const focus = focuses[locale as keyof typeof focuses] ?? focuses.pt;
 
-  // Fetch Cinzel font
-  const cinzelFont = await fetch(
-    "https://fonts.gstatic.com/s/cinzel/v23/8vIU7ww63mVu7gtR-kwKxNvkNOjw-tbnTYrvDE5ZdqU.woff2"
-  ).then((r) => r.arrayBuffer());
+  // Fonte local em TTF: o gerador de OG não aceita woff2, e a URL do
+  // Google Fonts que era usada aqui passou a responder 404.
+  const cinzelFont = await readFile(join(process.cwd(), "assets/fonts/Cinzel-Bold.ttf"));
 
   return new ImageResponse(
     (
@@ -76,7 +82,10 @@ export default async function Image({
         <div
           style={{
             position: "absolute",
-            inset: "24px",
+            top: "24px",
+            left: "24px",
+            right: "24px",
+            bottom: "24px",
             border: "1px solid rgba(212,180,131,0.15)",
             display: "flex",
           }}
@@ -110,7 +119,7 @@ export default async function Image({
         <div style={{ position: "absolute", bottom: "24px", right: "24px", display: "flex" }}>
           <div style={{ width: "40px", height: "2px", background: "#d4b483", display: "flex" }} />
         </div>
-        <div style={{ position: "absolute", bottom: "26px", right: "24px", display: "flex" }}>
+        <div style={{ position: "absolute", bottom: "24px", right: "24px", display: "flex" }}>
           <div style={{ width: "2px", height: "40px", background: "#d4b483", display: "flex" }} />
         </div>
 
@@ -118,7 +127,10 @@ export default async function Image({
         <div
           style={{
             position: "absolute",
-            inset: "0",
+            top: "0",
+            left: "0",
+            right: "0",
+            bottom: "0",
             display: "flex",
             flexDirection: "column",
             justifyContent: "center",

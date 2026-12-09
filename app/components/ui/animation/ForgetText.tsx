@@ -4,10 +4,14 @@ import { motion } from "framer-motion";
 // O texto esquenta e brilha ao passar o mouse, distorcendo levemente
 export const ForgedText = ({ text, className = "" }: { text: string, className?: string }) => {
     return (
-      <div className={`flex flex-wrap ${className}`}>
+      // span (não div): é usado dentro de <h1>, que só aceita conteúdo inline
+      <span className={`flex flex-wrap ${className}`}>
+        {/* Leitor de tela lê a palavra inteira, não letra por letra */}
+        <span className="sr-only">{text}</span>
         {text.split("").map((char, i) => (
           <motion.span
             key={i}
+            aria-hidden
             className="inline-block relative cursor-default"
             initial={{ color: "#d4b483" }} // Gold
             whileHover={{
@@ -25,9 +29,9 @@ export const ForgedText = ({ text, className = "" }: { text: string, className?:
                 transition: { duration: 1.5 } // Cooldown lento (esfriando metal)
             }}
           >
-            {char === " " ? "\u00A0" : char}
+            {char === " " ? " " : char}
           </motion.span>
         ))}
-      </div>
+      </span>
     );
   };

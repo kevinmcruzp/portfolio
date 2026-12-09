@@ -1,6 +1,20 @@
 {
   "loader": {
-    "tagline": "Speak, friend, and enter"
+    "tagline": "Speak, friend, and enter",
+    "skip": "Click or press Esc to skip"
+  },
+  "meta": {
+    "title": "Kevin Pizarro — Software Engineer",
+    "description": "Portfolio of Kevin Pizarro, Software Engineer specialized in Frontend and Security. Projects, skills and professional experience.",
+    "about_title": "About me — Kevin Pizarro",
+    "about_description": "Background, education and tech stack of Kevin Pizarro, Software Engineer based in Londrina, Brazil.",
+    "projects_title": "Projects — Kevin Pizarro",
+    "projects_description": "Web projects by Kevin Pizarro built with React, Next.js and TypeScript."
+  },
+  "not_found": {
+    "title": "Lost path",
+    "description": "This trail leads nowhere. The page you're looking for doesn't exist or has moved.",
+    "back": "Back to home"
   },
   "nav": {
     "home": "Home",
