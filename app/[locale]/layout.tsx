@@ -5,7 +5,7 @@ import { getMessages, getTranslations, setRequestLocale } from "next-intl/server
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
 import { MotionProvider } from "../components/MotionProvider";
-import { gateScript } from "../lib/gate";
+import { GateScript } from "../components/GateScript";
 import { SITE_URL, OG_LOCALES, toAppLocale } from "../lib/seo";
 import "../globals.css";
 
@@ -61,13 +61,12 @@ export default async function LocaleLayout({
   const messages = await getMessages();
 
   return (
+    // suppressHydrationWarning: o GateScript pode marcar data-gate no <html> antes da hidratação
     <html lang={locale} className="motion-safe:scroll-smooth" suppressHydrationWarning>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: gateScript }} />
-      </head>
       <body
         className={`${inter.variable} ${cinzel.variable} bg-slate-950 text-slate-200 antialiased overflow-x-hidden`}
       >
+        <GateScript />
         <div className="fixed inset-0 z-0 opacity-[0.03] pointer-events-none bg-[url('https://grainy-gradients.vercel.app/noise.svg')]" />
         <NextIntlClientProvider messages={messages}>
           <MotionProvider>{children}</MotionProvider>
