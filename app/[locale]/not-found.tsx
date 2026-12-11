@@ -11,7 +11,7 @@ export default function NotFound() {
         <span className="inline-block text-xs font-mono tracking-[0.3em] text-nordic-bronze uppercase mb-8 border border-nordic-bronze/40 px-3 py-1">
           404
         </span>
-        <h1 className="text-5xl md:text-6xl font-serif font-bold text-nordic-gold mb-6">
+        <h1 className="text-5xl md:text-6xl font-display font-bold text-nordic-gold mb-6">
           {t("title")}
         </h1>
         <p className="text-nordic-parchment/60 leading-relaxed mb-12">{t("description")}</p>

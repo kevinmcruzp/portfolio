@@ -8,15 +8,38 @@ import Moveit from "../../public/Moveit.png";
 import Brazuca from "../../public/brazuca.jpeg";
 import FinanceControl from "../../public/financeControl.jpeg";
 
+/**
+ * Dados estruturais de cada projeto. Os textos (descrição e estudo de caso)
+ * ficam em messages/*.json, em projects_data.<key>, para existirem nos 3 idiomas:
+ *
+ *   desc       resumo de 1 a 2 frases (cards e meta description)
+ *   context    onde e para quem o projeto existiu
+ *   problem    o desafio ou a dor que ele resolve
+ *   role       o que você fez, com escopo e responsabilidade
+ *   decisions  lista de decisões técnicas e o porquê de cada uma
+ *   results    lista de resultados, de preferência com números
+ *
+ * Todos opcionais: a página do projeto só mostra as seções que existirem.
+ */
 export type Project = {
+  /** Também é o slug da URL: /projects/<key> */
   key: string;
   title: string;
-  desc?: string;
   tags: string[];
   img: StaticImageData | null;
   alt: string;
-  href: string;
+  /** Demo online */
+  href?: string;
+  /** Código-fonte público */
+  repo?: string;
+  /** Ano ou período, ex.: "2024" ou "2023 – 2024" */
+  year?: string;
   featured?: boolean;
+  /**
+   * Trabalho sob NDA: sem demo, sem código e sem prints reais. A página mostra
+   * um aviso de confidencialidade e foca no problema, nas decisões e no resultado.
+   */
+  confidential?: boolean;
 };
 
 export const PROJECTS: Project[] = [
@@ -32,7 +55,6 @@ export const PROJECTS: Project[] = [
   {
     key: "dash-admin",
     title: "Dashadmin",
-    desc: "Dashboard administrativo, gestão de usuários, gráficos de métricas e interface responsiva para controle de dados.",
     tags: ["Next.js", "ChakraUI"],
     img: Dashadmin,
     alt: "Dashadmin",
@@ -59,7 +81,6 @@ export const PROJECTS: Project[] = [
   {
     key: "podcast",
     title: "Podcastr",
-    desc: "Plataforma de streaming de podcasts com reprodução contínua, lista de episódios e interface otimizada para uma experiência imersiva de áudio.",
     tags: ["Next.js", "ChakraUI"],
     img: Podcastr,
     alt: "Podcastr",
@@ -68,7 +89,6 @@ export const PROJECTS: Project[] = [
   {
     key: "reddit-clone",
     title: "Reddit Clone",
-    desc: "Clone funcional do Reddit com autenticação via Firebase, criação de comunidades, posts, votos e feed em tempo real.",
     tags: ["Next.js", "ChakraUI", "Firebase"],
     img: RedditClone,
     alt: "Reddit Clone",
@@ -92,4 +112,4 @@ export const PROJECTS: Project[] = [
   },
 ];
 
-export const FEATURED_PROJECTS = PROJECTS.filter((p) => p.featured);
+export const getProject = (key: string) => PROJECTS.find((p) => p.key === key);

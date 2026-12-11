@@ -10,9 +10,12 @@
   --color-nordic-parchment: #e7e5e4;
 }
 
-:root {
-  --font-cinzel: 'Cinzel', serif;
-  --font-inter: 'Inter', sans-serif;
+/* inline: as variáveis vêm do next/font (classes no <html>), então o Tailwind
+   precisa referenciá-las direto em vez de resolver no :root */
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-cinzel), ui-serif, Georgia, serif;
+  --font-display: var(--font-cinzel-decorative), var(--font-cinzel), ui-serif, Georgia, serif;
 }
 
 @keyframes float {

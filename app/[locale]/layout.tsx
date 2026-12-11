@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Cinzel } from "next/font/google";
+import { Inter, Cinzel, Cinzel_Decorative } from "next/font/google";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
@@ -9,8 +9,14 @@ import { GateScript } from "../components/GateScript";
 import { SITE_URL, OG_LOCALES, toAppLocale } from "../lib/seo";
 import "../globals.css";
 
+// Inter: texto corrido · Cinzel: títulos e rótulos · Cinzel Decorative: títulos principais
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const cinzel = Cinzel({ subsets: ["latin"], variable: "--font-cinzel" });
+const cinzelDecorative = Cinzel_Decorative({
+  subsets: ["latin"],
+  weight: ["400", "700"],
+  variable: "--font-cinzel-decorative",
+});
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -61,11 +67,14 @@ export default async function LocaleLayout({
   const messages = await getMessages();
 
   return (
-    // suppressHydrationWarning: o GateScript pode marcar data-gate no <html> antes da hidratação
-    <html lang={locale} className="motion-safe:scroll-smooth" suppressHydrationWarning>
-      <body
-        className={`${inter.variable} ${cinzel.variable} bg-slate-950 text-slate-200 antialiased overflow-x-hidden`}
-      >
+    // suppressHydrationWarning: o GateScript pode marcar data-gate no <html> antes da hidratação.
+    // As variáveis de fonte ficam no <html> para o Tailwind (font-sans/serif/display) enxergá-las.
+    <html
+      lang={locale}
+      className={`${inter.variable} ${cinzel.variable} ${cinzelDecorative.variable} motion-safe:scroll-smooth`}
+      suppressHydrationWarning
+    >
+      <body className="bg-slate-950 text-slate-200 antialiased overflow-x-hidden">
         <GateScript />
         <div className="fixed inset-0 z-0 opacity-[0.03] pointer-events-none bg-[url('https://grainy-gradients.vercel.app/noise.svg')]" />
         <NextIntlClientProvider messages={messages}>

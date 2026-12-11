@@ -153,7 +153,7 @@ export default function AboutView() {
             <span className="text-xs font-mono tracking-[0.3em] text-nordic-bronze uppercase border border-nordic-bronze/40 px-3 py-1">
               {t("badge")}
             </span>
-            <h1 className="text-5xl font-serif text-nordic-gold mt-4">Kevin Pizarro</h1>
+            <h1 className="text-5xl font-display text-nordic-gold mt-4">Kevin Pizarro</h1>
           </div>
         </motion.div>
 

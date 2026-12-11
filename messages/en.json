@@ -108,6 +108,21 @@
     "title": "Featured Works",
     "count": "{count} forged projects"
   },
+  "case_study": {
+    "back": "All projects",
+    "context": "Context",
+    "problem": "The challenge",
+    "role": "My role",
+    "decisions": "Technical decisions",
+    "results": "Results",
+    "stack": "Stack",
+    "live": "View live",
+    "repo": "Source code",
+    "confidential": "Confidential",
+    "confidential_note": "Project under a non-disclosure agreement. Code, client names and real data were left out; what remains is the problem, the decisions and the outcome.",
+    "details": "View details",
+    "next": "Next project"
+  },
   "projects_data": {
     "podcast": { "desc": "Podcast streaming platform with continuous playback, episode list and interface optimized for an immersive audio experience." },
     "dash-admin": { "desc": "Administrative dashboard, user management, metrics charts and responsive interface for data control." },

@@ -108,6 +108,21 @@
     "title": "Grandes Obras",
     "count": "{count} proyectos forjados"
   },
+  "case_study": {
+    "back": "Todos los proyectos",
+    "context": "Contexto",
+    "problem": "El desafío",
+    "role": "Mi rol",
+    "decisions": "Decisiones técnicas",
+    "results": "Resultados",
+    "stack": "Stack",
+    "live": "Ver online",
+    "repo": "Código fuente",
+    "confidential": "Confidencial",
+    "confidential_note": "Proyecto bajo acuerdo de confidencialidad. Se omitieron el código, los nombres de clientes y los datos reales; aquí están el problema, las decisiones y el resultado.",
+    "details": "Ver detalles",
+    "next": "Siguiente proyecto"
+  },
   "projects_data": {
     "podcast": { "desc": "Plataforma de streaming de podcasts con reproducción continua, lista de episodios e interfaz optimizada para una experiencia de audio inmersiva." },
     "dash-admin": { "desc": "Dashboard administrativo, gestión de usuarios, gráficos de métricas e interfaz responsiva para el control de datos." },

@@ -2,7 +2,7 @@
 import { motion } from "framer-motion";
 import {
   Linkedin, Download, ArrowDown, Layout, Database, Code,
-  Shield, ExternalLink, Smartphone, Globe,
+  Shield, ExternalLink, ArrowRight, Smartphone, Globe,
   Mail, MessageCircle,
 } from "lucide-react";
 import { ForgedText } from "../components/ui/animation/ForgetText";
@@ -113,7 +113,7 @@ export default function HomeView() {
                 {t("hero.badge")}
               </span>
 
-              <h1 className="text-5xl md:text-7xl lg:text-8xl font-serif font-bold text-nordic-gold mb-4 leading-tight">
+              <h1 className="text-5xl md:text-7xl lg:text-8xl font-display font-bold text-nordic-gold mb-4 leading-tight">
                 <ForgedText text="KEVIN" />
                 <ForgedText text="PIZARRO" />
               </h1>
@@ -215,7 +215,7 @@ export default function HomeView() {
         <section id="saga" className="py-32 px-6 relative z-10">
           <div className="max-w-6xl mx-auto">
             <div className="mb-16 flex items-end justify-between border-b border-nordic-parchment/10 pb-6">
-              <h2 className="text-4xl font-serif text-nordic-gold">{t("saga.title")}</h2>
+              <h2 className="text-4xl font-display text-nordic-gold">{t("saga.title")}</h2>
               <span className="hidden md:block text-xs font-serif tracking-widest text-nordic-parchment/40">{t("saga.subtitle")}</span>
             </div>
 
@@ -263,7 +263,7 @@ export default function HomeView() {
           <div className="max-w-6xl mx-auto">
             <div className="mb-16 flex items-end justify-between border-b border-nordic-parchment/10 pb-6">
               <div>
-                <h2 className="text-4xl font-serif text-nordic-gold mb-3">{t("works.title")}</h2>
+                <h2 className="text-4xl font-display text-nordic-gold mb-3">{t("works.title")}</h2>
                 <p className="text-nordic-parchment/60 max-w-xl">{t("works.description")}</p>
               </div>
               <Link
@@ -287,10 +287,9 @@ export default function HomeView() {
                   {/* Imagem */}
                   <div className="w-full md:w-3/5 relative">
                     <div className="absolute -inset-4 bg-nordic-gold/5 blur-2xl rounded-full pointer-events-none" />
-                    <a
-                      href={project.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                    <Link
+                      href={`/projects/${project.key}`}
+                      aria-label={project.title}
                       className="relative block aspect-video bg-nordic-void overflow-hidden group"
                     >
                       {project.img && (
@@ -311,10 +310,10 @@ export default function HomeView() {
                       </div>
                       <div className="absolute inset-0 z-30 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                         <div className="w-14 h-14 border border-nordic-gold flex items-center justify-center bg-nordic-void/60 backdrop-blur-sm">
-                          <ExternalLink size={22} className="text-nordic-gold" />
+                          <ArrowRight size={22} className="text-nordic-gold" aria-hidden />
                         </div>
                       </div>
-                    </a>
+                    </Link>
                   </div>
 
                   {/* Detalhes */}
@@ -344,14 +343,12 @@ export default function HomeView() {
                     </div>
 
                     <div className="pt-2">
-                      <a
-                        href={project.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
+                      <Link
+                        href={`/projects/${project.key}`}
                         className="inline-flex items-center gap-2 text-nordic-gold border-b border-nordic-gold/30 hover:border-nordic-gold pb-0.5 transition-colors text-sm uppercase tracking-widest font-serif group"
                       >
-                        {t("works.cta")} <ExternalLink size={14} className="group-hover:translate-x-1 transition-transform" />
-                      </a>
+                        {t("works.cta")} <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" aria-hidden />
+                      </Link>
                     </div>
                   </div>
                 </motion.div>
@@ -375,7 +372,7 @@ export default function HomeView() {
           <div className="max-w-6xl mx-auto">
             <div className="mb-16 flex items-end justify-between border-b border-nordic-parchment/10 pb-6">
               <div>
-                <h2 className="text-4xl font-serif text-nordic-gold mb-3">{t("contact.title")}</h2>
+                <h2 className="text-4xl font-display text-nordic-gold mb-3">{t("contact.title")}</h2>
                 <p className="text-nordic-parchment/60 max-w-md">{t("contact.description")}</p>
               </div>
             </div>
