@@ -76,7 +76,7 @@ export default async function LocaleLayout({
     >
       <body className="bg-slate-950 text-slate-200 antialiased overflow-x-hidden">
         <GateScript />
-        <div className="fixed inset-0 z-0 opacity-[0.03] pointer-events-none bg-[url('https://grainy-gradients.vercel.app/noise.svg')]" />
+        <div className="fixed inset-0 z-0 opacity-[0.03] pointer-events-none bg-[url('/noise.svg')]" />
         <NextIntlClientProvider messages={messages}>
           <MotionProvider>{children}</MotionProvider>
         </NextIntlClientProvider>
